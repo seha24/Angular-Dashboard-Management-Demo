@@ -25,31 +25,3 @@ Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To u
 ## Further help
 
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
-
-# Angular Learning Journey
-
-This repository contains my progress and projects built while following Max Schwarzmüller's Angular course.
-
-## 🚀 Workflow
-
-I follow a professional branching strategy to maintain a clean codebase:
-
-- **`main`**: Stable, production-ready code.
-- **`feature/*`**: Individual branches for specific course modules or features.
-
-## 🛠 Tech Stack
-
-- **Framework:** Angular 17+
-- **Language:** TypeScript
-- **State Management:** (e.g., RxJS, Services)
-- **Styling:** (e.g., CSS, Tailwind)
-
-## 📁 Project Structure
-
-Each folder represents a completed course module, integrated into the project via feature branching and Pull Requests.
-
-## 🏃‍♂️ How to run locally
-
-1. Clone the repo: `git clone <https://github.com/seha24/components-templates>`
-2. Install dependencies: `npm install`
-3. Run the development server: `ng serve`
