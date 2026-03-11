@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 
 type status = 'online' | 'offline' | 'unknown';
 
@@ -9,13 +9,16 @@ type status = 'online' | 'offline' | 'unknown';
   templateUrl: './server-status.component.html',
   styleUrl: './server-status.component.css',
 })
-export class ServerStatusComponent implements OnInit {
+export class ServerStatusComponent implements OnInit, OnDestroy {
   currentStatus: status = 'online';
+  private interval?: ReturnType<typeof setInterval>;
 
   constructor() {}
 
-  ngonInit() {
-    setInterval(() => {
+  ngOnInit() {
+    console.log('ON INIT!');
+
+    this.interval = setInterval(() => {
       const rnd = Math.random();
       if (rnd < 0.5) {
         this.currentStatus = 'online';
@@ -25,5 +28,9 @@ export class ServerStatusComponent implements OnInit {
         this.currentStatus = 'unknown';
       }
     }, 1000);
+  }
+
+  ngOnDestroy() {
+    clearTimeout(this.interval);
   }
 }
