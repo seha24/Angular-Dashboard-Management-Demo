@@ -12,7 +12,9 @@ type status = 'online' | 'offline' | 'unknown';
 export class ServerStatusComponent {
   currentStatus: status = 'online';
 
-  constructor() {
+  constructor() {}
+
+  ngOnInit() {
     setInterval(() => {
       const rnd = Math.random();
       if (rnd < 0.5) {
