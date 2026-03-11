@@ -1,7 +1,9 @@
 import {
   Component,
+  ElementRef,
   HostBinding,
   HostListener,
+  inject,
   input,
   ViewEncapsulation,
 } from '@angular/core';
@@ -21,9 +23,12 @@ import {
 export class ControlComponent {
   // @HostBinding('class') className = 'control';
 
+  private el = inject(ElementRef);
+
   @HostListener('click')
   onClick() {
     console.log('clicked!');
+    console.log(this.el);
   }
 
   label = input.required<string>();
