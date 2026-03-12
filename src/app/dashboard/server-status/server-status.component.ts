@@ -13,11 +13,11 @@ export class ServerStatusComponent implements OnInit, OnDestroy {
   currentStatus = signal<status>('offline');
   private interval?: ReturnType<typeof setInterval>;
 
-  constructor() {
-    effect(() => {
-      console.log(this.currentStatus());
-    });
-  }
+  // constructor() {
+  //   effect(() => {
+  //     console.log(this.currentStatus());
+  //   });
+  // }
 
   ngOnInit() {
     console.log('ON INIT!');

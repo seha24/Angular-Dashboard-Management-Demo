@@ -2,11 +2,11 @@ import {
   Component,
   ElementRef,
   viewChild,
-  viewChildren,
-  ViewChild,
-  ViewChildren,
   AfterViewInit,
   OnInit,
+  EventEmitter,
+  Output,
+  output,
 } from '@angular/core';
 import { ButtonComponent } from '../../../shared/button/button.component';
 import { ControlComponent } from '../../../shared/control/control.component';
@@ -26,6 +26,9 @@ export class NewTicketComponent implements OnInit, AfterViewInit {
   // private form = viewChild<ElementRef<HTMLFormElement>>('form');
   private form = viewChild.required<ElementRef<HTMLFormElement>>('form');
 
+  // @Output() add = new EventEmitter<{ title: string; text: string }>();
+  add = output<{ title: string; text: string }>();
+
   ngOnInit() {
     console.log('ONINIT');
     console.log(this.form().nativeElement);
@@ -37,9 +40,7 @@ export class NewTicketComponent implements OnInit, AfterViewInit {
   }
 
   onSubmit(title: string, ticketText: string) {
-    console.log(title);
-    console.log(ticketText);
-
+    this.add.emit({ title: title, text: ticketText });
     this.form()?.nativeElement.reset();
   }
 }
