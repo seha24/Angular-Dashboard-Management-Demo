@@ -4,7 +4,7 @@ import {
   afterRender,
   Component,
   contentChild,
-  ContentChild,
+  //ContentChild,
   ElementRef,
   HostBinding,
   HostListener,
