@@ -1,5 +1,7 @@
 import {
   Component,
+  contentChild,
+  ContentChild,
   ElementRef,
   HostBinding,
   HostListener,
@@ -25,10 +27,19 @@ export class ControlComponent {
 
   private el = inject(ElementRef);
 
+  // @ContentChild('input') private control?: ElementRef<
+  //   HTMLInputElement | HTMLTextAreaElement
+  // >;
+
+  private control =
+    contentChild<ElementRef<HTMLInputElement | HTMLTextAreaElement>>('input');
+
   @HostListener('click')
   onClick() {
     console.log('clicked!');
     console.log(this.el);
+    // console.log(this.control);
+    console.log(this.control());
   }
 
   label = input.required<string>();
