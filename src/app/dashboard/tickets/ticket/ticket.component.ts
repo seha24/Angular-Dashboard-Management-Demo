@@ -9,6 +9,14 @@ import { Ticket } from '../ticket.model';
   styleUrl: './ticket.component.css',
 })
 export class TicketComponent {
+  // data = input.required<Ticket>({ alias: 'data' });
+
+  //   data = input.required({
+  //   transform: (value: Ticket): Ticket => {
+  //     return value;
+  //   },
+  // });
+
   data = input.required<Ticket>();
 
   close = output();
@@ -17,6 +25,7 @@ export class TicketComponent {
 
   onToggleDetails() {
     this.detailsVisible.set(this.detailsVisible() === false ? true : false);
+
     // this.detailsVisible.set(!this.detailsVisible());
     // this.detailsVisible.update((wasVisible) => !wasVisible);
   }
